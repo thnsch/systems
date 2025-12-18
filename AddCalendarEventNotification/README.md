@@ -21,7 +21,7 @@ This project provides a Python script to add popup reminders to all events in a 
 
 2. **Set up Google API credentials:**
    - Create a Google Cloud project and enable the Calendar API at https://console.cloud.google.com/.
-   - Download your `client_secret.json` and place it in the `my_lib` subfolder.
+   - Download your `client_secret.json` and place it in the `lib` subfolder.
    - The script will generate a `token.json` in the same folder after the first run.
 
 3. **Configure the script:**
