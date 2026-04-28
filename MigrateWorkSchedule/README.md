@@ -103,7 +103,7 @@ Your events JSON file should look like:
 - For all-day events like vacation, the `start` time should end with `00:00:00` and the `date` field should be present.
 - Times are according to your timezone.
 
-## Customization
+## Configuration
 
 - Edit `googleCalendarId` and `searchString` in `calendarUpdate.py` to match your calendar and event filter.
 - Adjust the script as needed for your event data structure.
