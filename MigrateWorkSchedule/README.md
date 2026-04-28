@@ -11,7 +11,7 @@
   - [Features](#features)
   - [Prerequisites](#prerequisites)
   - [Usage](#usage)
-  - [Customization](#customization)
+  - [Configuration](#configuration)
 - [License](#license)
 
 ## Workflow Overview
