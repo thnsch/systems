@@ -1,0 +1,44 @@
+body {font-family:Arial,Helvetica 
+     ; font-size:10pt 
+     ; color:#000000
+     ; background-color:#ffffff 
+     ; padding-top:20px
+     ; padding-bottom:20px}
+
+#header  { font-family:Arial,Helvetica
+         ; font-size:15pt
+         ; font-weight:bold}
+
+table, td, p, span {font-family:Arial,Helvetica
+                   ; font-size: 10pt
+                   ; line-height:150%}
+
+input {font-family:Arial,Helvetica 
+/*       text-align:center;  */
+      ; font-size:10pt}
+
+a         {text-decoration:none; color:#000000;}
+a:link    {text-decoration:none; color:#ff9900; cursor:pointer}
+a:visited {text-decoration:none; color:#ff9900; cursor:pointer}
+a:hover   {text-decoration:underline; color:#ff9900; cursor:pointer}
+a:active  {text-decoration:none; color:#ff9900; cursor:pointer}
+
+.klein   {font-size:10px; line-height:150%;}
+/*  .button {width:150px;}  */
+
+
+/* ----------------------- */
+/* Bereiche                */
+/* ----------------------- */
+div#produkte {z-index:1;}
+div#warenkorb {z-index:1;}
+div#viewer {position:absolute 
+           ; z-index:3 
+           ; top:20px 
+           ; left:10%
+           ; width:80%
+           ; visibility:hidden
+           ; filter:alpha(opacity=0)
+           ; KHTMLOpacity:0.0
+           ; MozOpacity:0.0
+           ; opacity:0.0}

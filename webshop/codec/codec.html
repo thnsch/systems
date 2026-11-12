@@ -1,0 +1,55 @@
+<html>
+<head>
+   <meta http-equiv="content-type" content="text/html; charset=iso-8859-1">
+   <title>codec</title>
+
+   <script type="text/javascript" src="../src/config.js"></script>
+   
+   <script type="text/javascript">
+   <!--
+      function myCodec() {
+         var resource = "";
+         var target = "";
+   
+         if (document.getElementById("klartext").value.length > 0) 
+            resource = document.getElementById("klartext").value;
+         else 
+            resource = document.getElementById("kodiert").value;
+   
+         for (i = 0; i < resource.length; i++) {
+            if (document.getElementById("klartext").value.length > 0) 
+               target += String.fromCharCode(resource.charCodeAt(i) + offset); 
+            else
+               target += String.fromCharCode(resource.charCodeAt(i) - offset);
+
+//            alert(resource.charCodeAt(i));
+         }
+   
+         if (document.getElementById("klartext").value.length > 0) 
+            document.getElementById("kodiert").value = target;
+         else 
+            document.getElementById("klartext").value = target;
+      }
+   //-->
+   </script>
+
+</head>
+
+<body bgcolor="#ffffff">
+
+<!-- Anzeige der Produktgruppen mit Bild und Text -->
+<table width="100%" height="*" align="center">
+   <tr>
+      <td width="33%">&nbsp;</td>
+      <td align="right" valign="bottom" width="*%" style="font-family:courier,arial" nowrap>
+         <br><br>
+         Klartext&nbsp;&nbsp;<input type="text" name="" id="klartext" value="" size="50"><br><br>
+         Kodiert&nbsp;&nbsp;<input type="text" name="" id="kodiert" value="" size="50"><br><br>
+         <input type="button" value="wandle" onClick="myCodec()">
+      </td>
+      <td width="33%">&nbsp;</td>
+   </tr>
+</table>
+
+</body>
+</html>
