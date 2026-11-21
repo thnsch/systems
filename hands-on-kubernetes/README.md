@@ -1,6 +1,6 @@
-# CKA Hands-on Command Reference
+# Kubernetes Hands-on Command Reference
 
-Quick command references distilled from the course notes in this workspace. The examples use placeholders such as `POD`, `NODE`, and `NAMESPACE`; replace them with names from your cluster.
+Quick command references distilled from my CKA course notes. The examples use placeholders such as `POD`, `NODE`, and `NAMESPACE`; replace them with names from your cluster.
 
 ## Sections
 
