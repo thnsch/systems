@@ -35,5 +35,26 @@ id,name,region,cost
 2,beta,eu-west,8.75
 3,gamma,ap-south,15.00
 EOF
+```
+
+## About
+
+### Purpose
+
+Both can scan for patterns and process input as it flows through a pipeline.
+
+- **`sed`** - Focuses on editing text, especially line-oriented transformations.
+- **`awk`** - Works conveniently with records and fields, and can also perform calculations.
+
+### History
+
+Both tools grew out of Unix text-processing work at Bell Labs in the 1970s.
+
+- **`sed`** was developed by Lee E. McMahon as a noninteractive, stream-oriented counterpart to the `ed` text editor. It brought editing operations-such as substitutions and deletions-to pipelines and automated text processing. <citation src="2"></citation>
+- **`awk`** was created by Alfred Aho, Peter Weinberger, and Brian Kernighan. Its name comes from their surnames. It was designed as a compact pattern-and-action language for processing text records and fields, and grew into a small programming language for tasks such as data extraction, calculations, and reports. <citation src="1,2"></citation>
+
+In short,  
+`sed` (stream editor) carried the editor’s text-transforming approach into streams;  
+`awk` (AhoWeinbergerKernighan) made pattern-based text processing more programmable and field-aware.
 
 
