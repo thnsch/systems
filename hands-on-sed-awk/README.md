@@ -24,9 +24,9 @@ EOF
 
 cat > hosts.conf <<'EOF'
 # hosts list
-server01.example.com ansible\_host=10.0.0.11 env=prod
-server02.example.com ansible\_host=10.0.0.12 env=staging
-db01.example.com ansible\_host=10.0.1.5 env=prod
+server01.example.com ansible_host=10.0.0.11 env=prod
+server02.example.com ansible_host=10.0.0.12 env=staging
+db01.example.com ansible_host=10.0.1.5 env=prod
 EOF
 
 cat > data.csv <<'EOF'
