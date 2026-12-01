@@ -6,6 +6,24 @@
 
 	git init
 
+### ignore files
+Add a `.gitignore` file at the repository root and list file or directory patterns to exclude from Git, for example:
+
+```gitignore
+# Ignore generated files
+build/
+*.log
+
+# Ignore local environment settings
+.env
+```
+
+`.gitignore` does not affect files that are already tracked. To stop tracking a file while keeping it locally, remove it from the index:
+
+```sh
+git rm --cached <path>
+```
+
 ## clone
 ### remote to local
 	git clone git@github.com:path/to/repo.git [name of local repo]
@@ -19,11 +37,20 @@
 
 ## update
 ### update local
-	git fetch --prune		# do remote deletions on local too
-	git merge
+```sh
+# Download new remote commits and remove references to deleted remote branches
+git fetch --prune
 
-	git pull      // git fetch && git merge
-	
+# Merge the fetched remote branch into your current branch
+git merge origin/<branch>
+
+# Fetch remote commits, then merge the current branch's upstream into your branch
+git pull
+
+# Download remote changes, then replay your local commits on top
+git pull --rebase
+```
+
 ### update remote
 	git push
 

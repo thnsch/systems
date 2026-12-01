@@ -1,25 +1,66 @@
 # git commands
 
+## inspect changes and history
+### working tree status
+
+```sh
+# Show staged, unstaged, and untracked changes
+git status
+
+# Short summary
+git status --short
+```
+
+### compare changes
+
+```sh
+# Compare working tree with the index
+git diff
+
+# Compare staged changes with the latest commit
+git diff --staged
+
+# Compare the working tree with the index for one file
+git diff <path>
+```
+
+### inspect commits
+
+```sh
+# Show commit history (newest first)
+git log
+
+# Compact graph of all branches
+git log --oneline --graph --decorate --all
+
+# Show a commit and its changes
+git show <commit>
+
+# Show who last changed each line in a file
+git blame <path>
+```
+
 ## staging and commit
 ### stage files to "index"
 
-	git add filename
+```sh
+git add <path>
+
+# Stage all changes in the current directory
+git add .
+```
 
 ### commit staged files
 
-	git commit -m "Initial Commit"
+```sh
+git commit -m "Describe the change"
+```
 
 ### stage changes and deletions (no new files), then commit staged files
 
-	git commit -a -m "Initial Commit"     
-
-### show commit log
-
-	git log      # chronological descend
-
-### diff between staged and working
-	
-	git diff filename
+```sh
+git commit -am "Describe the change"
+```
 
 ### git stash
 ```
@@ -50,6 +91,16 @@ git stash pop
 # Remove a specific stash
 git stash drop stash@{n}
 ```
+
+### remove untracked files
+```
+# Preview which untracked files and directories would be removed
+git clean -n
+
+# Remove untracked files and directories
+git clean -fd
+```
+`git clean -fd` permanently removes untracked files and directories. Review the preview first.
 
 
 ## backtrack commands
@@ -121,18 +172,30 @@ Workflow
 
 	git branch
 
+# Show local and remote-tracking branches
+
+	git branch -a
+
 # Create a branch
 
 	git branch NEW_BRANCH
 
-# Switch to another branch
+# Create and switch to a branch
 
+	git switch -c NEW_BRANCH
+	# Older equivalent:
+	git checkout -b NEW_BRANCH
+
+# Switch to an existing branch
+
+	git switch BRANCH
+	# Older equivalent:
 	git checkout BRANCH
 
 # Merge branch to main
 
 	# add and commit changes on BRANCH
-	git checkout main   # switch to main
+	git switch main
 	git merge BRANCH
 
 # Merge conflict
@@ -148,4 +211,18 @@ A file contains a changed line on BRANCH and on main
 # Delete branch
 
 	git branch -d BRANCH
+```
+
+Prefer `git switch` for branch operations. `git checkout` is still supported and appears in older guides, but it can also restore files; use `git restore` for that purpose.
+
+## tags
+```
+# List tags
+git tag
+
+# Create a tag for the current commit
+git tag <name>
+
+# Show a tag and its commit
+git show <name>
 ```
