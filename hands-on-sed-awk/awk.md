@@ -30,6 +30,15 @@ awk '{ print $1, $2, $3 }' sample.log
 
 For these logs, `$1` is the timestamp, `$2` is the log level, and `$3` is the service.
 
+**Output:**
+
+```text
+2026-05-13T09:01:23Z INFO serviceA
+2026-05-13T09:01:24Z ERROR serviceB
+2026-05-13T09:02:10Z WARN serviceA
+2026-05-13T09:03:00Z INFO serviceC
+```
+
 ## Guided practice: logs
 
 Try each task before checking the example command.
@@ -42,12 +51,27 @@ Print the timestamp, log level, and service for every log line.
 awk '{ print $1, $2, $3 }' sample.log
 ```
 
+**Output:**
+
+```text
+2026-05-13T09:01:23Z INFO serviceA
+2026-05-13T09:01:24Z ERROR serviceB
+2026-05-13T09:02:10Z WARN serviceA
+2026-05-13T09:03:00Z INFO serviceC
+```
+
 ### 2. Filter by log level
 
 Print only `ERROR` lines.
 
 ```bash
 awk '$2 == "ERROR"' sample.log
+```
+
+**Output:**
+
+```text
+2026-05-13T09:01:24Z ERROR serviceB Failure reading /etc/passwd user=svc-redis
 ```
 
 With no explicit action, a matching record is printed.
@@ -59,6 +83,12 @@ Count lines whose log level is `ERROR`.
 ```bash
 awk '$2 == "ERROR" { count++ }
      END { print "errors:", count }' sample.log
+```
+
+**Output:**
+
+```text
+errors: 1
 ```
 
 `END` runs once after all input lines have been processed.
@@ -74,6 +104,15 @@ awk '{ count[$3]++ }
          print service, count[service]
      }' sample.log | sort
 ```
+
+**Output:**
+
+```text
+serviceA 2
+serviceB 1
+serviceC 1
+```
+
 `count` map  
 `service` key  
 `count[service]` value  
@@ -96,6 +135,13 @@ awk '{
      }' sample.log
 ```
 
+**Output:**
+
+```text
+200
+504
+```
+
 ### 6. Print slow requests
 
 Print the timestamp, service, and response time for requests slower than 500 ms.
@@ -115,6 +161,12 @@ awk '{
        if (time != "" && time > 500)
          print $1, $3, time "ms"
      }' sample.log
+```
+
+**Output:**
+
+```text
+2026-05-13T09:02:10Z serviceA 1200ms
 ```
 
 The command removes `time=` and `ms` before comparing the value as a number.
@@ -147,6 +199,12 @@ awk '{
      }' sample.log | sort
 ```
 
+**Output:**
+
+```text
+serviceA average=617.00ms requests=2
+```
+
 ## Guided practice: configuration files
 
 ### 8. Skip comments
@@ -156,6 +214,14 @@ Print all non-comment lines in `hosts.conf`.
 ```bash
 awk '/^[[:space:]]*#/ { next }
      { print }' hosts.conf
+```
+
+**Output:**
+
+```text
+server01.example.com ansible_host=10.0.0.11 env=prod
+server02.example.com ansible_host=10.0.0.12 env=staging
+db01.example.com ansible_host=10.0.1.5 env=prod
 ```
 
 `next` skips the current record and moves to the next line.
@@ -180,6 +246,14 @@ awk '/^[[:space:]]*#/ { next }
      }' hosts.conf
 ```
 
+**Output:**
+
+```text
+server01.example.com 10.0.0.11
+server02.example.com 10.0.0.12
+db01.example.com 10.0.1.5
+```
+
 ### 10. Print production hosts
 
 Print the hostnames whose environment is `prod`.
@@ -201,6 +275,13 @@ awk '/^[[:space:]]*#/ { next }
      }' hosts.conf
 ```
 
+**Output:**
+
+```text
+server01.example.com
+db01.example.com
+```
+
 ## Guided practice: CSV files
 
 These examples assume fields do not contain quoted commas.
@@ -211,6 +292,14 @@ Print the name and cost columns, skipping the header row.
 
 ```bash
 awk -F',' 'NR > 1 { print $2, $4 }' data.csv
+```
+
+**Output:**
+
+```text
+alpha 12.50
+beta 8.75
+gamma 15.00
 ```
 
 `-F','` sets the input field separator to a comma.
@@ -225,11 +314,23 @@ awk -F',' 'NR > 1 && $3 == "us-east" {
            }' data.csv
 ```
 
+**Output:**
+
+```text
+alpha 12.50
+```
+
 ### 13. Sum the cost column
 
 ```bash
 awk -F',' 'NR > 1 { total += $4 }
            END { printf "total: %.2f\n", total }' data.csv
+```
+
+**Output:**
+
+```text
+total: 36.25
 ```
 
 ### 14. Calculate the average cost
@@ -245,6 +346,12 @@ awk -F',' 'NR > 1 {
            }' data.csv
 ```
 
+**Output:**
+
+```text
+average: 12.08
+```
+
 ### 15. Convert selected CSV columns to TSV
 
 Print the ID, name, and cost as tab-separated values.
@@ -254,11 +361,28 @@ awk -F',' 'BEGIN { OFS = "\t" }
            NR > 1 { print $1, $2, $4 }' data.csv
 ```
 
+**Output:**
+
+```text
+1	alpha	12.50
+2	beta	8.75
+3	gamma	15.00
+```
+
 To save the output:
 
 ```bash
 awk -F',' 'BEGIN { OFS = "\t" }
            NR > 1 { print $1, $2, $4 }' data.csv > selected.tsv
+cat selected.tsv
+```
+
+**Output:**
+
+```text
+1	alpha	12.50
+2	beta	8.75
+3	gamma	15.00
 ```
 
 ## Challenges
@@ -283,6 +407,12 @@ Try these without looking at the solutions first:
 awk '$2 == "WARN"' sample.log
 ```
 
+**Output:**
+
+```text
+2026-05-13T09:02:10Z WARN serviceA Slow response path=/api/v1/orders status=504 time=1200ms
+```
+
 ### 2. Print timestamp and service for status 200
 
 ```bash
@@ -293,6 +423,12 @@ awk '{
      }' sample.log
 ```
 
+**Output:**
+
+```text
+2026-05-13T09:01:23Z serviceA
+```
+
 ### 3. Count log lines by severity
 
 ```bash
@@ -301,6 +437,14 @@ awk '{ count[$2]++ }
        for (level in count)
          print level, count[level]
      }' sample.log | sort
+```
+
+**Output:**
+
+```text
+ERROR 1
+INFO 2
+WARN 1
 ```
 
 ### 4. Print production hostname and IP
@@ -326,6 +470,13 @@ awk '/^[[:space:]]*#/ { next }
      }' hosts.conf
 ```
 
+**Output:**
+
+```text
+server01.example.com 10.0.0.11
+db01.example.com 10.0.1.5
+```
+
 ### 5. Find the most expensive CSV record
 
 ```bash
@@ -338,9 +489,21 @@ awk -F',' 'NR > 1 && ($4 > highest || NR == 2) {
            }' data.csv
 ```
 
+**Output:**
+
+```text
+gamma 15.00
+```
+
 ### 6. Average response time by service
 
 See Exercise 7.
+
+**Output:**
+
+```text
+serviceA average=617.00ms requests=2
+```
 
 ### 7. Print the final field from lines containing `time=`
 
@@ -357,11 +520,26 @@ awk '{
      }' sample.log
 ```
 
+**Output:**
+
+```text
+time=34ms
+time=1200ms
+```
+
 ### 8. Count fields in non-comment configuration lines
 
 ```bash
 awk '/^[[:space:]]*#/ { next }
      { print $1, NF }' hosts.conf
+```
+
+**Output:**
+
+```text
+server01.example.com 3
+server02.example.com 3
+db01.example.com 3
 ```
 
 </details>
@@ -382,6 +560,14 @@ awk '{ count[$3]++ }
 sort
 ```
 
+**Output:**
+
+```text
+serviceA 2
+serviceB 1
+serviceC 1
+```
+
 ### Remove comment lines, then print production hosts
 
 ```bash
@@ -391,6 +577,13 @@ awk '{
          if ($i == "env=prod")
            print $1
      }'
+```
+
+**Output:**
+
+```text
+server01.example.com
+db01.example.com
 ```
 
 ## Quick reference
