@@ -4,6 +4,10 @@
 
 A module is a directory of Terraform configuration. The directory you run Terraform from is the root module; module blocks call child modules.
 
+![Diagram showing variable, local, and output values across root and child modules](terraform-modules-and-variables.svg)
+
+The parent passes input values to a child module's declared variables; the child uses locals for values scoped within that module and exposes selected results through outputs. The parent reads those results as `module.INSTANCE_NAME.OUTPUT_NAME`.
+
 ```hcl
 module "network" {
   source = "./modules/network"
